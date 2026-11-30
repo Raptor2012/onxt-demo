@@ -1,1 +1,1 @@
-onXT demo, WebGL build of the onVR Warehouse onXT template; built 2026-11-26 from lane/telemetry 32be7853d (version 0.3): touch holds on teleport points no longer cancel part-way; internal UX telemetry to onxt-telemetry.sanketdas.workers.dev
+onXT demo, WebGL build of the onVR Warehouse onXT template; built 2026-11-30 from lane/telemetry b116b4251 (version 0.3): teleport test, hold or tap (Settings or pause menu > Tap to teleport), tap voice lines; internal UX telemetry to onxt-telemetry.sanketdas.workers.dev
