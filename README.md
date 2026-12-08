@@ -1,1 +1,1 @@
-onXT demo, WebGL build of the onVR Warehouse onXT template; built 2026-12-08 from lane/telemetry 50b535225 (version 0.7): telemetry now includes gaze, taps and look; internal UX telemetry to onxt-telemetry.sanketdas.workers.dev
+onXT demo, WebGL build of the onVR Warehouse onXT template; built 2026-12-08 from lane/telemetry 9963cd7be (version 0.8): telemetry includes gaze, taps, look, frame rate and load time; internal UX telemetry to onxt-telemetry.sanketdas.workers.dev
