@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>onXT Companion</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000107; color: #fff; font: 16px Montserrat, system-ui, sans-serif; }
+    canvas { display: block; width: 100vw; height: 100dvh; outline: none; touch-action: none; }
+    #loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 16px; text-align: center; }
+    #loading div { width: min(320px, 70vw); height: 4px; border-radius: 2px; background: #222; overflow: hidden; }
+    #bar { display: block; width: 0; height: 100%; background: #3B29FF; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading"><span id="text">Loading the companion</span><div><i id="bar"></i></div></div>
+  <script src="Build/companion.loader.js"></script>
+  <script>
+    const canvas = document.querySelector('#unity-canvas');
+    canvas.addEventListener('contextmenu', event => event.preventDefault());
+    createUnityInstance(canvas, {
+      dataUrl: 'Build/companion.data',
+      frameworkUrl: 'Build/companion.framework.js',
+      codeUrl: 'Build/companion.wasm',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: "onVR.nxt",
+      productName: "onXT Companion",
+      productVersion: "0.5",
+    }, progress => { document.querySelector('#bar').style.width = `${100 * progress}%`; })
+      .then(() => document.querySelector('#loading').remove())
+      .catch(error => { document.querySelector('#text').textContent = `The companion could not start: ${error}`; });
+  </script>
+</body>
+</html>

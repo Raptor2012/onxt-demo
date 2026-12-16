@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The relay both apps meet at. Empty: the server this page comes from. -->
+  <meta name="relay" content="wss://onxt-companion-relay.sanketdas.workers.dev">
+  <title>onXT Companion</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap">
+  <style>
+    body { margin: 0; min-height: 100vh; box-sizing: border-box; padding: 32px 20px; background: #000107; color: #fff; font: 18px/1.5 Montserrat, system-ui, sans-serif; display: grid; place-items: center; }
+    main { width: min(34em, 100%); display: grid; gap: 20px; }
+    h1 { margin: 0; font-size: 32px; line-height: 1.2; }
+    p { margin: 0; color: #F2F2F2; }
+    label { display: grid; gap: 8px; font-weight: 600; }
+    input { font: 600 28px/1 Montserrat, system-ui, sans-serif; letter-spacing: .12em; padding: 14px 16px; border-radius: 6px; border: 1px solid #505050; background: #222; color: #fff; width: 100%; box-sizing: border-box; text-transform: uppercase; }
+    a { display: block; padding: 18px 20px; border-radius: 6px; background: #3B29FF; color: #fff; font-weight: 600; text-decoration: none; }
+    a:hover, a:focus-visible, input:focus-visible { outline: 2px solid #2F5BFF; outline-offset: 2px; }
+    a + a { background: #222; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>onXT Companion</h1>
+    <p>Use the same code on both sides. Open the demo for the trainee and the companion for the trainer, on two devices or in two windows side by side.</p>
+    <label>Session code <input id="code" maxlength="12" autocomplete="off" spellcheck="false"></label>
+    <a id="demo" target="_blank">Open the demo (trainee)</a>
+    <a id="companion" target="_blank">Open the companion (trainer)</a>
+  </main>
+  <script>
+    const letters = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const code = document.querySelector('#code'), relay = document.querySelector('meta[name=relay]').content;
+    const query = new URLSearchParams(location.search);
+    code.value = query.get('session') ?? [...crypto.getRandomValues(new Uint8Array(6))].map(n => letters[n % letters.length]).join('');
+    const show = () => {
+      const parameters = new URLSearchParams({ session: code.value.trim().toUpperCase() });
+      if (relay) parameters.set('relay', relay);
+      for (const app of ['demo', 'companion']) document.querySelector(`#${app}`).href = `${app}/?${parameters}`;
+    };
+    code.addEventListener('input', show);
+    show();
+  </script>
+</body>
+</html>
